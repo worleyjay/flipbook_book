@@ -1,0 +1,9 @@
+name: Flipbook Book
+type: module
+description: 'Display Word and Excel documents in a page-turning book.'
+package: Custom
+core_version_requirement: ^10.3 || ^11
+version: 1.0.0
+dependencies:
+  - drupal:file
+  - drupal:media

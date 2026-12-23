@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Theme integration for Flipbook Book.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function flipbook_book_theme(): array {
+  return [
+    'flipbook_book_viewer' => [
+      'variables' => [
+        'filename' => NULL,
+        'file_url' => NULL,
+        'file_type' => NULL,
+        'available' => FALSE,
+      ],
+    ],
+  ];
+}

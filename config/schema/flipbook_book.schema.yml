@@ -1,0 +1,13 @@
+block.settings.flipbook_book_block:
+  type: block_settings
+  label: 'Flipbook Book settings'
+  mapping:
+    source:
+      type: string
+      label: 'Document source'
+    mid:
+      type: integer
+      label: 'Media ID'
+    fid:
+      type: integer
+      label: 'File ID'

@@ -1,0 +1,15 @@
+<div class="flipbook-book" data-file-url="{{ file_url }}" data-file-type="{{ file_type }}" data-available="{{ available ? '1' : '0' }}" role="region" aria-label="{{ 'Document viewer: @name'|t({'@name': filename}) }}">
+  <p class="flipbook-book-download"><a href="{{ file_url }}">{{ 'Download original document: @name'|t({'@name': filename}) }}</a></p>
+  {% if available %}
+    <div class="flipbook-book-toolbar" hidden>
+      <button type="button" class="flipbook-book-prev" disabled>{{ 'Previous page'|t }}</button>
+      <button type="button" class="flipbook-book-next" disabled>{{ 'Next page'|t }}</button>
+      <button type="button" class="flipbook-book-all" aria-pressed="false">{{ 'Read all pages'|t }}</button>
+    </div>
+    <p class="flipbook-book-status" role="status"></p>
+    <div class="flipbook-book-stage" hidden></div>
+    <noscript><p>{{ 'Enable JavaScript to use the book viewer, or download the original document.'|t }}</p></noscript>
+  {% else %}
+    <p>{{ 'Preview unavailable. Download the original document to read it.'|t }}</p>
+  {% endif %}
+</div>

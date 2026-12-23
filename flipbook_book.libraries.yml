@@ -1,0 +1,16 @@
+viewer:
+  version: 1.0.0
+  css:
+    theme:
+      css/flipbook-book.css: {}
+  js:
+    js/flipbook-book.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+word:
+  js:
+    assets/mammoth.browser.min.js: { minified: true }
+excel:
+  js:
+    assets/xlsx.full.min.js: { minified: true }

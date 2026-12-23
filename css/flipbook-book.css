@@ -1,0 +1,65 @@
+.flipbook-book {
+  max-width: 66rem;
+  margin: 1.5rem auto;
+  color: inherit;
+}
+.flipbook-book [hidden] { display: none !important; }
+.flipbook-book-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.flipbook-book-toolbar button {
+  border: 1px solid #253e60;
+  border-radius: .3rem;
+  background: #253e60;
+  color: #fff;
+  padding: .7rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
+.flipbook-book-toolbar button[aria-pressed="true"] { background: #fff; color: #253e60; }
+.flipbook-book-toolbar button:disabled { background: #e6e8ec; color: #51565e; border-color: #b0b5bd; cursor: default; }
+.flipbook-book :focus-visible { outline: 3px solid #006ab3; outline-offset: 3px; }
+.flipbook-book-status { text-align: center; margin: .75rem 0; }
+.flipbook-book-stage {
+  perspective: 1600px;
+  padding: clamp(.4rem, 2vw, 1.5rem);
+  background: #e4e1db;
+  border-radius: .35rem;
+}
+.flipbook-book-page {
+  box-sizing: border-box;
+  margin: 0 auto 1rem;
+  background: #fff;
+  color: #20252b;
+  border: 1px solid #bfc3c5;
+  border-left: .5rem solid #bdb8ae;
+  border-radius: .2rem .45rem .45rem .2rem;
+  box-shadow: 3px 5px 0 #f4f3ef, 5px 8px 0 #c0bcb2, 7px 11px 16px #0003;
+  padding: clamp(1rem, 4vw, 3rem);
+  min-height: 28rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+.flipbook-book-page:last-child { margin-bottom: 0; }
+.flipbook-book-page img { max-width: 100%; height: auto; }
+.flipbook-book-page a { text-decoration: underline; color: #064c91; }
+.flipbook-book-table-wrapper { max-width: 100%; overflow-x: auto; }
+.flipbook-book-page table { border-collapse: collapse; width: 100%; }
+.flipbook-book-page th, .flipbook-book-page td { border: 1px solid #aeb5bf; padding: .45rem; vertical-align: top; }
+.flipbook-book-page th { background: #edf0f5; color: #20252b; }
+.flipbook-book-page.flip-next { transform-origin: left center; animation: flipbook-next .42s ease-out; }
+.flipbook-book-page.flip-prev { transform-origin: right center; animation: flipbook-prev .42s ease-out; }
+@keyframes flipbook-next { from { transform: rotateY(-45deg); opacity: .65; } to { transform: rotateY(0); opacity: 1; } }
+@keyframes flipbook-prev { from { transform: rotateY(45deg); opacity: .65; } to { transform: rotateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .flipbook-book-page.flip-next, .flipbook-book-page.flip-prev { animation: none; }
+}
+@media print {
+  .flipbook-book-toolbar, .flipbook-book-status { display: none; }
+  .flipbook-book-page { box-shadow: none; border: none; min-height: auto; break-after: page; }
+}
